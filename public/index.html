@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pinturillo Musical (MVP)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎹 Pinturillo Musical (MVP)</h1>
+    <div id="status">Desconectado</div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Entrar</h2>
+      <div class="row">
+        <input id="name" placeholder="Tu nombre" maxlength="20" />
+        <button id="btnCreate">Crear sala</button>
+      </div>
+      <div class="row">
+        <input id="roomCode" placeholder="Código sala (ej. ABC12)" maxlength="5" />
+        <button id="btnJoin">Unirme</button>
+      </div>
+      <div class="small" id="roomInfo"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Juego</h2>
+
+      <div class="row wrap">
+        <button id="btnAudio">🔊 Activar audio</button>
+        <button id="btnPlay" disabled>▶️ Play</button>
+        <button id="btnStop" disabled>⏹ Stop</button>
+
+        <label class="row tight">
+          BPM
+          <input id="bpm" type="number" min="60" max="180" value="120" />
+        </label>
+
+        <div class="tag" id="hostTag">No host</div>
+      </div>
+
+      <div class="row wrap">
+        <input id="secret" placeholder="(Solo host) Respuesta secreta: ej. 'Happy Birthday'" />
+        <button id="btnSetSecret" disabled>Guardar secreto</button>
+      </div>
+
+      <h3>Batería (4 pistas x 16 pasos)</h3>
+      <div id="grid"></div>
+
+      <h3>Melodía (elige nota por paso)</h3>
+      <div class="row tight small">Click en un paso para rotar notas; Shift+click para silencio.</div>
+      <div id="melody"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Chat</h2>
+      <div id="players"></div>
+      <div id="chatLog"></div>
+      <div class="row">
+        <input id="chatInput" placeholder="Escribe tu intento..." />
+        <button id="btnSend">Enviar</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
